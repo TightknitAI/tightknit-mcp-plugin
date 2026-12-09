@@ -81,8 +81,22 @@ One listing serves both, in OpenAI's universal plugin directory. See
 
 ## Cursor
 
-Cursor reads `.cursor-plugin/plugin.json`. Listing on the Cursor marketplace is a submission to
-Cursor; until then users add the server manually (README).
+Cursor reads `.cursor-plugin/plugin.json`. Its `mcpServers` points at `./.mcp.json`; Cursor's
+docs allow a path there and say it overrides the default `mcp.json` lookup, so Cursor ignores the
+root `mcp.json` (which carries OpenAI-only settings).
+
+Submit once through xAI's form at
+[x.ai/bot/marketplace/submit-a-plugin](https://x.ai/bot/marketplace/submit-a-plugin), which covers
+Grok Bot and Cursor. It needs a square logo on a background plate (`assets/logo-plate.png`, by its
+raw GitHub URL on `main`), a short description, the organization handle `tightknit`, and testing
+instructions for a reviewer login. Submitting accepts Cursor's Marketplace Publisher Terms. Don't
+resubmit; every plugin is reviewed by hand.
+
+Before submitting, test locally from `~/.cursor/plugins/local`: the plugin loads, the
+`"type": "http"` server entry works, OAuth sign-in completes, and Cursor picks
+`.cursor-plugin/plugin.json` over the root `plugin.json`.
+
+Until it's listed, users add the server manually (README).
 
 ## Agent Skills (skills.sh)
 
