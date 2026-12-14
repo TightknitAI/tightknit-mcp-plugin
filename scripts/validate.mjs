@@ -6,7 +6,10 @@
  * Checks:
  *  - every manifest parses, and name/version agree across Claude, Cursor, Codex, the portable
  *    Agent Plugins manifest (plugin.json), and server.json
- *  - .mcp.json and mcp.json point at the documented Tightknit MCP server URL
+ *  - .mcp.json, mcp.json, and the Cursor manifest's mcpServers point at the documented Tightknit
+ *    MCP server URL
+ *  - the Cursor manifest passes the checks in cursor/plugin-template's validator: every path is
+ *    relative with no "..", and exists; rules/, agents/, and commands/ files have frontmatter
  *  - plugin.json meets the OpenAI directory's listing limits and review test-case counts
  *  - the marketplace entry does not carry its own version (plugin.json is the source of truth)
  *  - every skill has frontmatter with a matching name and a usable description
@@ -15,7 +18,7 @@
  *  - every eval scenario names a skill that exists
  */
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
-import { join, dirname, resolve } from 'node:path'
+import { join, dirname, resolve, isAbsolute, extname, posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -38,6 +41,14 @@ const readJSON = (p) => {
   catch (e) { err(rel(p), `invalid JSON: ${e.message}`); return null }
 }
 const dirs = (p) => existsSync(p) ? readdirSync(p).filter(d => statSync(join(p, d)).isDirectory()) : []
+const walk = (p) => !existsSync(p) ? [] : statSync(p).isDirectory() ? readdirSync(p).flatMap(e => walk(join(p, e))) : [p]
+
+// A remote server entry must use the documented URL, and never ship credentials (the server uses OAuth).
+function checkRemoteServer(f, k, s) {
+  if (s.url !== MCP_URL) err(f, `${k}: url must be ${MCP_URL}, found ${JSON.stringify(s.url)}`)
+  if (s.headers && Object.keys(s.headers).some(h => /auth|token|key|secret/i.test(h))) err(f, `${k}: never ship auth headers — the server uses OAuth`)
+  if (s.env) err(f, `${k}: remote servers take no env block`)
+}
 
 // ---------- manifests ----------
 const plugin = readJSON(join(ROOT, '.claude-plugin', 'plugin.json'))
@@ -90,9 +101,7 @@ if (mcp) {
   for (const k of keys) {
     const s = servers[k]
     if (s.type !== 'http') err(f, `${k}: type must be "http" (Streamable HTTP), found ${JSON.stringify(s.type)}`)
-    if (s.url !== MCP_URL) err(f, `${k}: url must be ${MCP_URL}, found ${JSON.stringify(s.url)}`)
-    if (s.headers && Object.keys(s.headers).some(h => /auth|token|key|secret/i.test(h))) err(f, `${k}: never ship auth headers — the server uses OAuth`)
-    if (s.env) err(f, `${k}: remote servers take no env block`)
+    checkRemoteServer(f, k, s)
   }
 }
 
@@ -100,8 +109,63 @@ for (const [label, m] of [['.cursor-plugin/plugin.json', cursor], ['.codex-plugi
   if (!m) continue
   if (m.name !== name) err(label, `name "${m.name}" != plugin.json "${name}"`)
   if (m.version !== version) err(label, `version ${m.version} != plugin.json ${version} — run: node scripts/bump-version.mjs ${version}`)
-  if (m.mcpServers && typeof m.mcpServers === 'string' && !existsSync(resolve(ROOT, m.mcpServers))) err(label, `mcpServers path ${m.mcpServers} does not exist`)
-  if (m.skills && typeof m.skills === 'string' && !existsSync(resolve(ROOT, m.skills))) err(label, `skills path ${m.skills} does not exist`)
+}
+if (codex) {
+  const f = '.codex-plugin/plugin.json'
+  if (codex.mcpServers && typeof codex.mcpServers === 'string' && !existsSync(resolve(ROOT, codex.mcpServers))) err(f, `mcpServers path ${codex.mcpServers} does not exist`)
+  if (codex.skills && typeof codex.skills === 'string' && !existsSync(resolve(ROOT, codex.skills))) err(f, `skills path ${codex.skills} does not exist`)
+}
+
+// ---------- Cursor manifest: the checks in cursor/plugin-template's scripts/validate-template.mjs ----------
+if (cursor) {
+  const f = '.cursor-plugin/plugin.json'
+  // A field may be a path, an object with a path or file, or an array of either (Cursor's plugin reference).
+  const pathsOf = (v) => typeof v === 'string' ? [v]
+    : Array.isArray(v) ? v.flatMap(pathsOf)
+    : v && typeof v === 'object' ? [v.path, v.file].filter(p => typeof p === 'string') : []
+  const isUrl = (p) => /^https?:\/\//.test(p)
+  const isSafeRelative = (p) => !isAbsolute(p) && !/^\.\.(\/|$)/.test(posix.normalize(p.replace(/\\/g, '/')))
+
+  for (const field of ['logo', 'rules', 'skills', 'agents', 'commands', 'hooks', 'mcpServers']) {
+    for (const p of pathsOf(cursor[field])) {
+      if (isUrl(p)) continue // Cursor accepts an absolute URL for the logo
+      if (!isSafeRelative(p)) err(f, `${field} path "${p}" must be relative, with no ".." and no absolute prefix`)
+      else if (!existsSync(resolve(ROOT, p))) err(f, `${field} path ${p} does not exist`)
+    }
+  }
+
+  // mcpServers: each entry is a path to an MCP config file, or an inline map of server name -> config.
+  if (!cursor.mcpServers) err(f, 'missing mcpServers — the plugin exists to wire the MCP server')
+  let serverCount = 0
+  for (const entry of [].concat(cursor.mcpServers || [])) {
+    const filePath = pathsOf(entry)[0]
+    if (filePath) {
+      const full = resolve(ROOT, filePath)
+      if (isUrl(filePath) || !isSafeRelative(filePath) || !existsSync(full)) continue // reported above
+      const servers = Object.entries(readJSON(full)?.mcpServers || {})
+      serverCount += servers.length
+      if (full !== join(ROOT, '.mcp.json')) for (const [k, s] of servers) checkRemoteServer(rel(full), k, s) // .mcp.json is checked above
+    } else if (entry && typeof entry === 'object') {
+      for (const [k, s] of Object.entries(entry)) { serverCount++; checkRemoteServer(f, `mcpServers.${k}`, s || {}) }
+    } else err(f, `mcpServers entry must be a path or an inline server config, found ${JSON.stringify(entry)}`)
+  }
+  if (cursor.mcpServers && serverCount === 0) err(f, 'mcpServers defines no servers')
+
+  // Frontmatter for components the template checks. This repo ships none yet; these guard future additions.
+  const components = [
+    { field: 'rules', exts: ['.md', '.mdc', '.markdown'], keys: ['description'] },
+    { field: 'agents', exts: ['.md', '.mdc', '.markdown'], keys: ['name', 'description'] },
+    { field: 'commands', exts: ['.md', '.mdc', '.markdown', '.txt'], keys: ['name', 'description'] },
+  ]
+  for (const { field, exts, keys } of components) {
+    const roots = pathsOf(cursor[field]).filter(p => !isUrl(p) && isSafeRelative(p))
+    for (const root of roots.length ? roots : [field]) {
+      for (const file of walk(resolve(ROOT, root)).filter(p => exts.includes(extname(p).toLowerCase()))) {
+        const fm = parseFrontmatter(readFileSync(file, 'utf8'), rel(file))
+        if (fm) for (const k of keys) if (!fm[k]) err(rel(file), `${field} file frontmatter missing "${k}"`)
+      }
+    }
+  }
 }
 if (portable) {
   const f = 'plugin.json'

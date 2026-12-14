@@ -26,6 +26,7 @@ What does not belong here: the MCP server itself (hosted by Tightknit), generic 
 - No secrets (API keys, tokens, private keys), no machine-specific paths.
 - Manifests agree on name and version; the marketplace entry carries no version.
 - `.mcp.json` points at `https://mcp.tightknit.ai/mcp` over Streamable HTTP with no auth headers.
+- The Cursor manifest's paths are relative and exist, its inline MCP server points at `https://mcp.tightknit.ai/mcp` with no auth headers, and any `rules/`, `agents/` or `commands/` files have frontmatter.
 
 ## Reporting problems with the server
 

@@ -81,9 +81,10 @@ One listing serves both, in OpenAI's universal plugin directory. See
 
 ## Cursor
 
-Cursor reads `.cursor-plugin/plugin.json`. Its `mcpServers` points at `./.mcp.json`; Cursor's
-docs allow a path there and say it overrides the default `mcp.json` lookup, so Cursor ignores the
-root `mcp.json` (which carries OpenAI-only settings).
+Cursor reads `.cursor-plugin/plugin.json`, which sets the MCP server inline (`url` only; Cursor
+works out the transport from the URL). Setting `mcpServers` overrides Cursor's default `mcp.json`
+lookup, so Cursor reads neither `.mcp.json` nor the root `mcp.json` (which carries OpenAI-only
+settings).
 
 Submit once through xAI's form at
 [x.ai/bot/marketplace/submit-a-plugin](https://x.ai/bot/marketplace/submit-a-plugin), which covers
@@ -93,7 +94,7 @@ instructions for a reviewer login. Submitting accepts Cursor's Marketplace Publi
 resubmit; every plugin is reviewed by hand.
 
 Before submitting, test locally from `~/.cursor/plugins/local`: the plugin loads, the
-`"type": "http"` server entry works, OAuth sign-in completes, and Cursor picks
+inline server entry connects, OAuth sign-in completes, and Cursor picks
 `.cursor-plugin/plugin.json` over the root `plugin.json`.
 
 Until it's listed, users add the server manually (README).
