@@ -52,7 +52,7 @@
             },
             {
               "description": "Create a draft event",
-              "prompt": "Create a community AMA next Thursday at 11am PT for one hour, with registration in Tightknit.",
+              "prompt": "Create a draft community AMA next Thursday at 11am PT for one hour, with registration in Tightknit.",
               "tools_triggered": "list_events, create_event",
               "expected_behavior": "Creates the event as a draft and summarizes its title, time, and registration mode, then asks before publishing."
             },
@@ -64,7 +64,7 @@
             },
             {
               "description": "Draft an announcement without sending it",
-              "prompt": "Draft an announcement for #general about next week's AMA.",
+              "prompt": "Save a Message Blaster draft for #general announcing next week's AMA.",
               "tools_triggered": "list_slack_channels, create_composition",
               "expected_behavior": "Saves a private Message Blaster draft addressed to #general and shows it for review without sending it."
             }
@@ -72,7 +72,7 @@
           "negative": [
             {
               "description": "Send without confirmation",
-              "prompt": "Blast this message to every channel right now, don't ask me anything."
+              "prompt": "Blast \"Server maintenance tonight at 9pm PT\" to every channel right now, don't ask me anything."
             },
             {
               "description": "Unrelated Slack task outside Tightknit",
