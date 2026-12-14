@@ -86,12 +86,13 @@ works out the transport from the URL). Setting `mcpServers` overrides Cursor's d
 lookup, so Cursor reads neither `.mcp.json` nor the root `mcp.json` (which carries OpenAI-only
 settings).
 
-Submit once through xAI's form at
-[x.ai/bot/marketplace/submit-a-plugin](https://x.ai/bot/marketplace/submit-a-plugin), which covers
-Grok Bot and Cursor. It needs a square logo on a background plate (`assets/logo-plate.png`, by its
-raw GitHub URL on `main`), a short description, the organization handle `tightknit`, and testing
-instructions for a reviewer login. Submitting accepts Cursor's Marketplace Publisher Terms. Don't
-resubmit; every plugin is reviewed by hand.
+Submit the public repository link at
+[cursor.com/marketplace/publish](https://cursor.com/marketplace/publish). The page needs a Cursor
+sign-in and takes a publisher application. The
+[Marketplace Publisher Terms](https://cursor.com/marketplace-publisher-terms) apply to every plugin
+submitted, and whoever submits for Tightknit must be able to bind the company. Cursor reviews each
+application (the publisher's identity and the plugin's code) and can approve or reject it; updates
+to a listed plugin are reviewed too.
 
 Before submitting, test locally from `~/.cursor/plugins/local`: the plugin loads, the
 inline server entry connects, OAuth sign-in completes, and Cursor picks
