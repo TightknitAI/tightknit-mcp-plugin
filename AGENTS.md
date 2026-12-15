@@ -10,7 +10,7 @@ For general documentation on Claude Code plugins see the [docs](https://code.cla
 .claude-plugin/plugin.json      Claude Code manifest — the source of truth for name and version
 .claude-plugin/marketplace.json marketplace catalog; one entry, source "./"
 .mcp.json                       the MCP server (Streamable HTTP, OAuth; no headers, no env)
-.cursor-plugin/plugin.json      Cursor manifest (mirrors the Claude one)
+.cursor-plugin/plugin.json      Cursor manifest (mirrors the Claude one; MCP server set inline)
 .codex-plugin/plugin.json       Codex manifest
 .agents/plugins/marketplace.json Codex marketplace catalog
 server.json                     MCP Registry entry
