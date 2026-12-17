@@ -1,8 +1,9 @@
 # Feed settings, explained
 
-Ask about these in order, in plain language, one group at a time. Each row gives the
-`update_feed` field, what to tell the admin, and a sensible default by feed purpose. Only
-send the fields the admin wants changed. Fields marked *plan* exist only on some plans; if a
+Each row gives the `update_feed` field, what it does, and a sensible default by feed
+purpose. `community-setup` applies the Default column without asking. Elsewhere, when an
+admin wants to choose, ask about these in order, in plain language, one group at a time,
+and only send the fields they want changed. Fields marked *plan* exist only on some plans; if a
 call refuses one, say so and move on.
 
 ## 1. Who can see it

@@ -1,12 +1,13 @@
 # Slack workspace basics
 
 Most of these are Slack settings that only a Slack workspace Owner or Admin can change, in
-Slack itself. The Tightknit tools cannot change them, so walk the admin through each one and
-ask them to say "done" or "skip". When the admin asks you to do one of these, say it's a Slack
+Slack itself. The Tightknit tools cannot change them. `community-setup` doesn't ask about
+them: it lists the ones that apply on its still-to-do list, with links. Outside it, walk the
+admin through each one and ask them to say "done" or "skip". When the admin asks you to do one of these, say it's a Slack
 setting, then tell them where it is. Slack moves its menus from time to time; if a path
 doesn't match what they see, link the Slack help article given for that setting.
 
-First ask: **which Slack plan is the workspace on** (Free, Pro, Business+, or Enterprise)?
+Outside `community-setup`, first ask: **which Slack plan is the workspace on** (Free, Pro, Business+, or Enterprise)?
 Several answers below depend on it.
 
 ## 1. Workspace basics
@@ -23,7 +24,7 @@ Several answers below depend on it.
 
 What matters is the number of channels and what each one is for, not their names:
 
-- **About 3 to 7 to start.** Many quiet channels make a new community feel empty and leave
+- **About 3 to 5 to start.** Many quiet channels make a new community feel empty and leave
   members unsure where to post; a few busy ones feel alive.
 - **Every channel has a real purpose** you can say in one line.
 - **No overlap.** A member should never wonder which of two channels a post belongs in. If

@@ -74,7 +74,7 @@ This exercises `marketplace.json` resolution, plugin copying to `~/.claude/plugi
 - Reference tools by their bare server names (`list_events`), never by a client-prefixed name. Clients prefix differently; the bare name is what every client resolves.
 - Keep `SKILL.md` under 500 lines. Move reference tables into `references/` next to it and link by relative path.
 - The `description` is the trigger. Lead with what the skill does, then the phrases a real person types, then when not to use it.
-- Every write gets a confirmation step; every destructive tool gets an explicit human approval and a pointer to the reversible alternative.
+- Every write gets a confirmation step, except in `community-setup`, where running the skill is the approval for the writes it lists; every destructive tool gets an explicit human approval and a pointer to the reversible alternative.
 - Never embed member data, tenant ids, or real community names in examples.
 
 ## Releasing
