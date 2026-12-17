@@ -29,6 +29,9 @@ question. The admin can ask for changes when they see the result.
   create, rename, or change the purpose of busy channels; only activate them.
 - **Don't teach unless asked.** No explanations before steps, no "what else you can do"
   lists. If the admin asks a question, answer it.
+- **Short messages.** No walls of text: at most three sentences per item, and the report
+  comes in short sections. Number any list the admin might answer from, so they can reply
+  with "2" instead of typing a name.
 - **Delegate the mechanics.** Where a step names another skill, use that skill's tool
   calls and field rules, but skip its confirmation and review steps.
 - **Mind the write budget** (60 writes a minute). Batch where the tools allow and pace
@@ -79,7 +82,11 @@ Work through these in order. If one fails, note why for the report and carry on.
    brand colors (and fonts if found), then apply it right away with
    `set_active_site_branding_set`. Upload the logo and favicon (the upload steps in
    `community-manager`) and set them with `edit_site`. Use the logo for the Slack app icon
-   too (`edit_slack_community_settings` `logo_file_id`) if none is set.
+   too (`edit_slack_community_settings` `logo_file_id`) if none is set. Also set the site
+   icon, the home banner, and the feed banners (sizes in
+   [references/graphics.md](references/graphics.md)): use the website's hero or header
+   image, or make a simple banner in the brand colors if your environment can create image
+   files. Anything you can't make goes in the designer message.
 3. **Teammates.** Set the website's domain as a teammate email domain with
    `set_teammate_email_domains`, unless it's a public email domain or one is already set.
 4. **Channels.** Decide on 3 to 5 channels that fit the community's purpose (usually
@@ -88,6 +95,8 @@ Work through these in order. If one fails, note why for the report and carry on.
    - **Brand new:** create the missing ones with `create_slack_channel`, public.
    - **Existing or migration:** use the existing channels that fit; create only what's
      clearly missing, such as introductions.
+   - `#general` is the workspace-wide channel, for announcements. Social chat goes in
+     `#random` or a `#social` channel, never `#general`.
    - Then `activate_slack_channel` once per channel. Private channels need someone to run
      `/invite @Tightknit` first; put that on the still-to-do list.
 5. **Feeds.** Set each new channel's feed to be visible on the site with `update_feed`,
@@ -148,10 +157,13 @@ Re-read the state as in step 2.3, then send one message:
    a yes. Don't try to find the contacts yourself.
 4. **One question:** ask who their designer and IT contact are, so they can be added to
    Studio and marked as teammates (`set_member_teammate` once they're members).
-5. **Still to do**, at most five lines, only where it applies: private channels that need
-   `/invite @Tightknit`, making the announcements channel admin-only in Slack, anything that
-   failed or the plan doesn't include, and the launch tips for their community type from
-   [references/community-paths.md](references/community-paths.md).
+5. **Still to do**, at most five numbered lines, only where it applies: private channels
+   that need `/invite @Tightknit`, making the announcements channel admin-only in Slack,
+   anything that failed or the plan doesn't include, and the launch tips for their community
+   type from [references/community-paths.md](references/community-paths.md). Link every
+   Slack item to the Slack settings page where they fix it, plus the help article from
+   [references/slack-basics.md](references/slack-basics.md). The settings page is usually
+   `https://[workspace].slack.com/admin/settings`.
 
 ## Edge cases
 
