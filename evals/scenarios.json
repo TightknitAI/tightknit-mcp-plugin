@@ -208,6 +208,15 @@
       "expected_tools": []
     },
     {
+      "prompt": "Set up our Tightknit community for us. Our company is Example Co.",
+      "expected_skill": "community-setup",
+      "expected_tools": [
+        "list_tenants",
+        "get_site",
+        "list_branding_sets"
+      ]
+    },
+    {
       "prompt": "We just installed Tightknit, can you walk me through setting up our community?",
       "expected_skill": "community-setup",
       "expected_tools": [
@@ -251,7 +260,7 @@
     },
     {
       "prompt": "Give every feed on our community site a short description",
-      "expected_skill": "community-setup",
+      "expected_skill": "community-manager",
       "expected_tools": [
         "list_feeds",
         "edit_slack_channel"

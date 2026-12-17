@@ -59,7 +59,7 @@ Every id is opaque: take it from a listing tool, never construct one.
 | What happened lately | `get_community_analytics`, `list_activities` | `list_posts`, `search_posts` |
 | Members | `list_members` (search by name or email) | `set_member_teammate`, `list_profile_fields` |
 | Groups | `list_groups`, `list_group_memberships` | `create_group`, `add_group_members` |
-| Feeds and Slack channels | `list_feeds`, `list_slack_channels` | `create_feed`, `update_feed`, `activate_slack_channel` |
+| Feeds and Slack channels | `list_feeds`, `list_slack_channels` | `create_feed`, `update_feed`, `activate_slack_channel`; a feed's site description is its channel's purpose, set with `edit_slack_channel` `purpose`, one channel at a time (each change posts a line in the channel) |
 | Moderation | `search_posts`, `search_comments`, `get_post_comments` | `set_post_published`, `set_comment_published`, `edit_post_content` |
 | Onboarding and gamification | `list_journeys`, `list_awards` | `create_journey`, `add_milestone`, `create_award`, `give_award`, `get_member_journey_progress` |
 | Polls | `list_polls` | `create_poll`, `update_poll` |
@@ -120,7 +120,7 @@ Every id is opaque: take it from a listing tool, never construct one.
 ## Related skills
 
 - `setup`: connect and authenticate the MCP server, troubleshoot access.
-- `community-setup`: guided first-time setup of a whole community, step by step.
+- `community-setup`: sets up a whole community from the company's website and reports what it did. Running it is the admin's approval for the writes it lists.
 - `community-health`: engagement report for a date window.
 - `create-event`: brief to published calendar event.
 - `onboarding-journey`: milestones plus a completion award for new members.

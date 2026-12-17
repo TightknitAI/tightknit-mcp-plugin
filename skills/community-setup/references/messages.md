@@ -1,8 +1,10 @@
 # Messages for the admin to send
 
-Fill in every `[bracket]` from the conversation before showing a message, and drop any line
-that doesn't apply. Show each one in a code block so it's easy to copy. The admin sends
-these themselves; never send them on their behalf.
+Fill in every `[bracket]` from the research before showing a message, and drop any line
+that doesn't apply. Show each one in a code block so it's easy to copy, and remind the admin
+to send it. Send one through Slack's connector only if the admin says yes to that.
+`community-setup` uses the IT and design messages; the support message is for an admin who
+asks for a custom domain on its own.
 
 ## Tightknit support: custom domain
 
@@ -28,14 +30,16 @@ Could you send us the DNS record to add? Thanks!
 ## IT team: custom domain and firewall
 
 ```
+Cc: support@tightknit.ai
 Subject: DNS record and allowlist for our new community site
 
 Hi [IT team / name],
 
 We're launching our community on Tightknit, and we'd like it at [community.example.com].
 
-1. DNS: Tightknit will send us a DNS record for [community.example.com]. I'll forward it as
-   soon as it arrives. Could you add it when it does?
+1. DNS: I've copied Tightknit support, who will reply with the DNS record for
+   [community.example.com] (our current site is [current site url]). Could you add it
+   when it arrives?
 
 2. Allowlist: so colleagues on the company network can open the site, please allowlist:
    - [community.example.com] (for a bare domain, both example.com and *.example.com)
