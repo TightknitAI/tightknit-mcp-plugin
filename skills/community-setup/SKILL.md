@@ -34,6 +34,12 @@ question. The admin can ask for changes when they see the result.
   with "2" instead of typing a name.
 - **Delegate the mechanics.** Where a step names another skill, use that skill's tool
   calls and field rules, but skip its confirmation and review steps.
+- **Plan limits aren't blockers.** What a community can use depends on its plan, and the
+  plan can change. A tool may be missing, or the MCP server (or something else) may refuse
+  a call. Don't stop or retry: use what the plan does include to get the same result (for
+  example, scope a milestone to one channel instead of several, or skip a site feature and
+  cover it in the welcome message), carry on with the rest, and note what was skipped for
+  the report.
 - **Mind the write budget** (60 writes a minute). Batch where the tools allow and pace
   the rest.
 
@@ -155,9 +161,12 @@ Re-read the state as in step 2.3, then send one message:
    [references/graphics.md](references/graphics.md)). Remind them they need to send these.
    If Slack's connector is connected, offer to send them in Slack for them; send only after
    a yes. Don't try to find the contacts yourself.
-4. **One question:** ask who their designer and IT contact are, so they can be added to
+4. **If you upgrade:** if anything was skipped because of the plan, one short numbered
+   list of what an upgrade would let them set up, in case they look for it and it isn't
+   there. Don't push it; skip this part if nothing was skipped.
+5. **One question:** ask who their designer and IT contact are, so they can be added to
    Studio and marked as teammates (`set_member_teammate` once they're members).
-5. **Still to do**, at most five numbered lines, only where it applies: private channels
+6. **Still to do**, at most five numbered lines, only where it applies: private channels
    that need `/invite @Tightknit`, making the announcements channel admin-only in Slack,
    anything that failed or the plan doesn't include, and the launch tips for their community
    type from [references/community-paths.md](references/community-paths.md). Link every
@@ -172,7 +181,8 @@ Re-read the state as in step 2.3, then send one message:
 - **Website can't be read:** use what a web search shows (colors from the logo, events from
   a public calendar). If there's nothing usable, use Tightknit's default branding and say
   so.
-- **Missing tools or plan-gated settings:** skip that part and list it under still to do.
+- **Missing tools or plan-gated settings:** use the closest thing the plan allows, and
+  list what was skipped under "If you upgrade", not as an error.
 - **The admin asks to change something** after the report: make the change, using the
   matching skill (`brand-site`, `import-events`, `onboarding-journey`) and its normal
   confirmation rules.
