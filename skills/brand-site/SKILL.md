@@ -53,7 +53,7 @@ the Studio branding page for anything to fine-tune by eye.
 - **Plan-gated features:** the login panel and uploaded custom fonts need a plan that
   includes them. A missing tool or field usually means the plan, not a bug.
 - **Feed descriptions:** they come from each feed's Slack channel purpose, not from the
-  site settings. `community-setup` step 6 sets them.
+  site settings. `community-setup` sets them in its channels and feeds step.
 - **Banner text refused:** lists, headings, and quotes aren't allowed; keep it to one line.
 
 Full walkthrough: https://docs.tightknit.ai/integrations/mcp/site-setup-and-branding

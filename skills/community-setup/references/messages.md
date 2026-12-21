@@ -72,7 +72,7 @@ in our brand. Each one has a Canva template sized correctly if that's easier.
 Export at these sizes or larger (PNG, or JPG for photos). The profile frame, if included,
 needs a transparent background.
 
-Brand colors we're using: [hex values from step 2]
+Brand colors we're using: [hex values from the research]
 Could we have these by [date]?
 
 Thanks!

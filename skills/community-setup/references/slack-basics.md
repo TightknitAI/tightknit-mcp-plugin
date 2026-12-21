@@ -118,7 +118,7 @@ To control the order channels appear in, prefix names with numbers (`01-welcome`
 
 ## 8. Analytics need activation
 
-Activate every channel you want analytics or journey credit for in Tightknit (step 5b), even
+Activate every channel you want analytics or journey credit for in Tightknit (`activate_slack_channel`), even
 ones you won't show on the site as feeds.
 
 ## 9. Free plan limits worth knowing

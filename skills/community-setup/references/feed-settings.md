@@ -30,11 +30,11 @@ can appear publicly on the site. Mention it before confirming.
 
 | Field | Explain it as | Default |
 | --- | --- | --- |
-| `label` | The feed's name on the site. | The channel name, tidied (e.g. "Help & questions"). |
+| `label` | The feed's name on the site. The sidebar cuts off names over about 20 characters. | The channel name, tidied (e.g. "Help & questions"). |
 | Description (not an `update_feed` field) | The line under the feed's name on the site. It is the Slack channel's purpose, set with `edit_slack_channel` `purpose`, one channel at a time. Each change posts a line in the channel. | One plain sentence on what the channel is for. |
 | `slug` | The feed's web address, e.g. `/help`. Must be unique. | Short and lowercase. |
 | `emoji_icon` | An emoji shown next to the feed name. | One that fits the purpose. |
-| `banner_file_id` | A banner at the top of the feed, 2560 x 640 px. | Optional; see graphics.md. |
+| `banner_file_id` | A banner at the top of the feed, 2400 x 1260 px. It's also the feed's link preview in Slack and on LinkedIn. | On every public feed; without one, a shared feed link shows a plain white card. See graphics.md. |
 | `list_view_display_format` | How the feed's list looks: `card`, `snippet`, `compact`, or `changelog`. | `snippet` for discussion, `card` for announcements, `changelog` for product updates. |
 | `post_detail_display_format` | How a single post looks: `discussion` (thread with replies) or `blog` (article). | `discussion`; `blog` for announcements and articles. |
 | `show_pinned_posts` | Shows pinned posts at the top of the feed. | On. |
