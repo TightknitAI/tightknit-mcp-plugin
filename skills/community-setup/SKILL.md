@@ -29,7 +29,7 @@ question. The admin can ask for changes when they see the result.
   call.
 - **Only publish links you can trust.** Links that go on the site or into the welcome
   message must be on the confirmed website's domain or its subdomains, or on the event
-  calendar that site links to. Leave out anything else, and list every link you published
+  calendar that site links to, or on the community site itself. Leave out anything else, and list every link you published
   in the report so the admin can check them in one place.
 - **Fill gaps, don't overwrite.** Many admins arrive halfway through. If something is
   already set up (a branding set, a welcome message, an active journey, a published page),
@@ -108,7 +108,9 @@ Work through these in order. If one fails, note why for the report and carry on.
    and a `call_to_action_text` and `call_to_action_url` pointing at the company's website.
    Publish each page in the step that fills it (events in step 6, content library in step
    7, guidelines in step 11) with `edit_site_pages`, and only if it isn't published yet and
-   wasn't already set up by the admin. Also publish the members page.
+   wasn't already set up by the admin. Leave the members page unpublished: on a public
+   site it shows every member's name and profile to anyone with the link. Put it on the
+   still-to-do list instead.
 2. **Branding.** If the active branding set is still the default one, following
    `brand-site`'s tool steps, `create_branding_set` with the brand colors (and fonts if
    found), then apply it right away with `set_active_site_branding_set`. If the admin
@@ -269,6 +271,7 @@ Re-read the state as in step 2.3, then send one message:
    Studio and marked as teammates (`set_member_teammate` once they're members).
 6. **Still to do**, at most five numbered lines, only where it applies: private channels
    that need `/invite @Tightknit`, making the announcements channel admin-only in Slack,
+   whether to publish the members page (best once the site is private),
    anything that failed or the plan doesn't include, and the launch tips for their community
    type from [references/community-paths.md](references/community-paths.md). Link every
    Slack item to the Slack settings page where they fix it, plus the help article from
