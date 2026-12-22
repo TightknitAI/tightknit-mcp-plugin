@@ -127,7 +127,11 @@ Work through these in order. If one fails, note why for the report and carry on.
 3. **Community identity in Slack.** Until this is set, the Tightknit app posts under the raw
    workspace name with a default avatar in every channel. With
    `edit_slack_community_settings`, fill only what `get_slack_community_settings` shows
-   empty: `name` (the community name), `logo_file_id` (upload the logo again with
+   empty or still on a default. A new community returns placeholders rather than nulls:
+   `logo_url` on `a.slack-edge.com/.../avatars-teams/` is Slack's default team avatar,
+   `member_home_banner_url` on `assets.tightknit.ai/Default-Banner...` is Tightknit's
+   default, and `name` equal to the Slack workspace name hasn't been chosen. Treat those
+   as empty. Set `name` (the community name), `logo_file_id` (upload the logo again with
    `file_category: community-icon`; a `site-logo` upload's id won't work here),
    `member_home_banner_file_id` (`community-home-banner`, 4:1, at most 2000 px wide), and
    `member_home_intro` (two sentences: what the community is for and where to start).
@@ -144,8 +148,11 @@ Work through these in order. If one fails, note why for the report and carry on.
    - **Existing or migration:** use the existing channels that fit; create only what's
      clearly missing, such as introductions. If two channels share a name, they make two
      feeds with the same label: use neither and list both in the report.
-   - `#general` is the workspace-wide channel, for announcements. Social chat goes in
-     `#random` or a `#social` channel, never `#general`.
+   - The workspace-wide channel is for announcements. In older workspaces it is
+     `#general`; Slack now names it `#all-<workspace-name>` in new ones. Use it as the
+     announcements channel (activate it rather than creating `#announcements`), and put
+     renaming it to `#announcements` on the still-to-do list, since only a Slack admin can.
+     Social chat goes in `#random` or a `#social` channel, never the workspace-wide one.
    - Then `activate_slack_channel` once per channel. Private channels need someone to run
      `/invite @Tightknit` first; put that on the still-to-do list.
    - Set each new channel's feed to be visible on the site with `update_feed`, using the
